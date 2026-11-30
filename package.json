@@ -1,6 +1,6 @@
 {
   "name": "@k9o-ext/mailchimp",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Mailchimp audiences, contacts, campaign metrics and table sync for K9O Extensions (API key through the authenticated-send seam)",
   "type": "module",
   "main": "src/main.ts",
