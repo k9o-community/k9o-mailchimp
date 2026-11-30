@@ -30,42 +30,19 @@ The first task of the [usage guide](usage-guide.md) lists your audiences and rea
 
 ### Example
 
-This adds one contact to an audience with the function `subscribe`. Replace the placeholders with your own values. It is `snippets/illustrative/subscribe-contact.ts`.
+Add one contact to an audience. The gateway supplies the function URL and token. The full code with error handling is in `snippets/illustrative/subscribe-contact.ts`.
 
 Illustrative: shows the shape of the call. Replace the placeholders for your project.
 
 ```ts
-// Add a contact to an audience, or update its merge fields, with the function `subscribe`.
-// The URL and the token are the ones the gateway gives you for the function; the token is read from the environment.
+// payload for subscribe
+{ audienceId: "<audience-id>", email: "<contact-email>", statusIfNew: "pending", mergeFields: { FNAME: "<first-name>" } }
 
-const functionUrl = "<function-url>";
-const token = process.env["K9O_FUNCTION_TOKEN"];
-
-const response = await fetch(functionUrl, {
-  method: "POST",
-  headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
-  body: JSON.stringify({
-    audienceId: "<audience-id>",
-    email: "<contact-email>",
-    statusIfNew: "pending",
-    mergeFields: { FNAME: "<first-name>" },
-    optIn: { ipOpt: "<opt-in-ip>", timestampOpt: "<opt-in-time>" },
-  }),
-});
-const body = await response.json();
-
-if (response.ok) {
-  // { id, emailAddress, status }. An existing contact keeps its status.
-  console.log(body.id, body.status);
-} else if (body.code === "MAILCHIMP_VALIDATION_ERROR") {
-  // A field failed the checks before any call was made. The message names the field.
-  console.error(body.message);
-} else {
-  console.error(response.status, body.code, body.message);
-}
+// answer
+{ id: "<member-id>", emailAddress: "<contact-email>", status: "pending" }
 ```
 
-For tasks in order, read the [usage guide](usage-guide.md). For ready-to-adapt code, see the [snippets](snippets/illustrative/).
+For tasks in order, read the [usage guide](usage-guide.md). For more code, see the [snippets](snippets/illustrative/).
 
 ## 2. What it does and does not do
 
