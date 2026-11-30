@@ -1,0 +1,3 @@
+DROP TABLE IF EXISTS segments;
+DROP TABLE IF EXISTS campaigns;
+DROP TABLE IF EXISTS subscribers;
