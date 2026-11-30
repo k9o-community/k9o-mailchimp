@@ -60,7 +60,7 @@ export const manifest: Manifest & ListingExtension = {
   manifest_version: MANIFEST_VERSION_V2_LAUNCH,
   slug: "mailchimp",
   name: "Mailchimp",
-  version: "0.1.3",
+  version: "0.1.5",
   publisher: {
     name: "Kilimanjaro",
     url: "https://kilimanjaro.dev",

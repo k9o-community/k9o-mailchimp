@@ -260,7 +260,7 @@ describe("personal_data and the tables grants", () => {
     expect(tables).toEqual(["read", "schema", "write"]);
   });
 
-  test("version is 0.1.3", () => {
-    expect(manifest.version).toBe("0.1.3");
+  test("version is 0.1.5", () => {
+    expect(manifest.version).toBe("0.1.5");
   });
 });
